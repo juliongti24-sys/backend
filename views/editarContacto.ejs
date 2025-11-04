@@ -1,0 +1,35 @@
+<%- include("templates/header", {titulo: "Editar Contacto"})%>
+
+    <form action="/editarContacto" id="formulario" method="post" class="container mt-4">
+    <h1 class="me-auto mb-2 ">Editar Contacto</h1>
+
+
+    <div class="mb-3">
+        <input type="text" class="form-control" id="exampleFormControlInput1" name="id" value="<%= contactoMongo._id %>" >
+    </div>
+
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="exampleFormControlInput1" name="nombre" value="<%= contactoMongo.nombre%>" >
+    </div>
+
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Número de télefono</label>
+        <input type="text" class="form-control" id="exampleFormControlInput1" name="numero" placeholder="4271234567">
+    </div>
+
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Municipio</label>
+        <input type="text" class="form-control" id="exampleFormControlInput1" name="municipio" placeholder="Tequisquiapan">
+    </div>
+
+
+    <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label">Mensaje</label>
+        <textarea class="form-control" id="mensaje" name="mensaje" rows="3"><%=contactoMongo.mensaje%></textarea>
+
+        <input type="submit" class="btn btn-primary mt-3" value="Guardar cambios">   
+    </div>
+</form>
+
+<%- include("templates/footer")%>

@@ -1,0 +1,23 @@
+<%- include("templates/header", {titulo: "Contactanos"})%>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Mensaje</th>
+            <th>Modificar - Eliminar</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% contactosMongo.forEach((contacto) => { %>
+            <tr>
+                <td><%= contacto.nombre %></td>
+                <td><%= contacto.mensaje %></td>
+                <td>
+                    <a href="/editarContacto/<%=contacto._id%>" class="btn btn-warning" >Editar</a>
+                    <a href="/eliminarContacto/<%=contacto._id%>" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+<%- include("templates/footer")%>
